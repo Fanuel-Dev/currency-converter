@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rates — Currency Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Rates<span>.</span></div>
+    <div class="updated"><span id="updatedText">loading…</span><button class="refresh-btn" id="refreshBtn" title="Refresh rates">↻</button></div>
+  </header>
+
+  <div class="card">
+    <div class="amount-row">
+      <label>Amount</label>
+      <input type="number" class="amount-input" id="amountInput" value="1" min="0" step="any">
+    </div>
+
+    <div class="pair-row">
+      <div class="combo" id="fromCombo">
+        <button class="combo-btn" id="fromBtn"><span class="flag">🏳️</span><span class="code">—</span><span class="name"></span></button>
+        <div class="combo-panel" id="fromPanel">
+          <input type="text" placeholder="Search currency…" id="fromSearch">
+          <div class="combo-list" id="fromList"></div>
+        </div>
+      </div>
+      <button class="swap-btn" id="swapBtn" title="Swap">⇄</button>
+      <div class="combo" id="toCombo">
+        <button class="combo-btn" id="toBtn"><span class="flag">🏳️</span><span class="code">—</span><span class="name"></span></button>
+        <div class="combo-panel" id="toPanel">
+          <input type="text" placeholder="Search currency…" id="toSearch">
+          <div class="combo-list" id="toList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div>
+        <div class="value" id="resultValue">—</div>
+        <div class="rate-line" id="rateLine">&nbsp;</div>
+      </div>
+      <div class="change-badge" id="changeBadge" style="display:none;"></div>
+    </div>
+
+    <div class="spark-wrap">
+      <div class="spark-label"><span>30-day trend</span><span id="sparkRange"></span></div>
+      <svg class="spark" id="sparkSvg" viewBox="0 0 560 80" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3ecf8e" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#3ecf8e" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="spark-fill" id="sparkFill" d=""></path>
+        <path class="spark-line" id="sparkLine" d=""></path>
+      </svg>
+    </div>
+  </div>
+
+  <div class="sec-label"><span>Quick convert</span><button class="add-pin-btn" id="addPinBtn">+ add currency</button></div>
+  <div class="pins-grid" id="pinsGrid"></div>
+  <div class="status-msg" id="statusMsg"></div>
+
+  <footer>rates via Frankfurter · ECB reference data, updated on business days</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
