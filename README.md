@@ -50,5 +50,5 @@
 
 ### 1. Repository Clone
 ```bash
-git clone [https://github.com/yourusername/rates.git](https://github.com/yourusername/rates.git)
-cd rates
+[git clone [https://github.com/yourusername/rates.git](https://github.com/yourusername/rates.git)
+cd rates](https://github.com/Fanuel-Dev/currency-converter.git)
